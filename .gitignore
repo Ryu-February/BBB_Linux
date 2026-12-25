@@ -1,0 +1,30 @@
+# 빌드 산출물
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+*.dtb
+*.dtbo
+modules.order
+Module.symvers
+
+# 부트로더 · 커널 이미지
+MLO
+u-boot*.img
+u-boot*.bin
+zImage
+uImage
+vmlinux
+
+# 디스크 이미지
+*.img
+*.img.xz
+*.wic*
+
+# 외부 소스 트리와 빌드 출력
+/u-boot/
+/linux/
+/out/
+/poky/
+/build/
