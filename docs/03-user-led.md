@@ -23,7 +23,31 @@ echo 0         | sudo tee /sys/class/leds/beaglebone:green:usr0/brightness
 echo heartbeat | sudo tee /sys/class/leds/beaglebone:green:usr0/trigger
 ```
 
-4개를 동시에 2초 간격으로 켜고 꺼서 실제 동작을 눈으로 확인했습니다.
+## 4개를 동시에 깜빡이기
+
+하나만 바꿨을 때는 변화를 알아보지 못해서, 4개를 2초 간격으로 5번 켜고 끈 뒤 원래 트리거로 되돌렸습니다.
+
+```bash
+sudo sh -c '
+cd /sys/class/leds
+for n in 0 1 2 3; do
+  d=beaglebone:green:usr$n
+  eval "t$n=$(grep -o "\[.*\]" $d/trigger | tr -d "[]")"
+  echo none > $d/trigger
+done
+for i in 1 2 3 4 5; do
+  echo ON;  for n in 0 1 2 3; do echo 1 > beaglebone:green:usr$n/brightness; done; sleep 2
+  echo OFF; for n in 0 1 2 3; do echo 0 > beaglebone:green:usr$n/brightness; done; sleep 2
+done
+for n in 0 1 2 3; do eval "echo \$t$n" > beaglebone:green:usr$n/trigger; done
+'
+```
+
+![Xshell 에서 점멸 스크립트를 실행한 화면](images/xshell-usr-led.png)
+
+![USR LED 4개가 모두 켜진 비글본 블랙](images/bbb-usr-led-on.jpg)
+
+*이더넷 단자 오른쪽에 나란히 켜진 4개가 USR LED 입니다. 왼쪽 DC 잭 옆에 따로 켜진 하나는 전원 LED 라 명령으로 바뀌지 않습니다.*
 
 ## 이름은 green, 실제 색은 파란색
 
