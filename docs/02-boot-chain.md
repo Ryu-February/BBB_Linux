@@ -1,8 +1,24 @@
 # 2. 부팅 과정 추적
 
+**목표**: 라즈베리파이에서는 비공개라 볼 수 없었던 커널 이전 구간을 실제 보드에서 찾는다.
+
+## 부팅 순서와 저장 위치
+
+```mermaid
+flowchart LR
+    ROM["ROM"] --> SPL["SPL<br/>DDR 초기화"]
+    SPL --> UB["U-Boot<br/>uEnv.txt 읽기"]
+    UB --> K["커널 + DTB + initrd"]
+    K --> D["Debian 8"]
+
+    CHIP[("AM335x 칩 내부")] -.-> ROM
+    RAW[("eMMC 앞부분<br/>파일시스템 바깥")] -.-> SPL
+    RAW -.-> UB
+    BOOT[("eMMC 파티션<br/>/boot")] -.-> K
+    ROOT[("eMMC 파티션<br/>/")] -.-> D
 ```
-ROM → SPL 2015.07 → U-Boot 2015.07 → 커널 4.1.5-ti-r10 → Debian 8
-```
+
+실선은 실행 순서, 점선은 각 단계가 저장된 곳입니다.
 
 ## 라즈베리파이와 비교
 
